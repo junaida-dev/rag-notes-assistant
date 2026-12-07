@@ -1,0 +1,19 @@
+Web APIs and HTTP Basics
+
+What an API is: An API (Application Programming Interface) is an agreed way for one piece of software to talk to another. A web API lets a frontend, a mobile app, or another server send a request over HTTP and get data back, usually as JSON.
+
+HTTP request: A request has a method, a URL, headers, and sometimes a body. The method says what the client wants to do. GET reads data, POST creates data, PUT replaces a resource, PATCH changes part of a resource, and DELETE removes it.
+
+Parts of a URL: In http://localhost:8000/api/users/5/ the protocol is http, the host and port are localhost:8000, and the path is /api/users/5/. The base URL is the fixed front part shared by every request. Query parameters, such as ?city=Kochi&limit=10, are optional extra values added at the end of the URL.
+
+Endpoint and route: An endpoint is the address a client calls, for example GET /api/users/5/. A route is the backend's definition of it: a rule that connects a path and an HTTP method to a function. The client calls endpoints, and the backend developer writes routes.
+
+HTTP response: The server replies with a status code, headers, and usually a body. Common status codes are 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 405 Method Not Allowed, and 500 Internal Server Error. Codes starting with 4 mean the client made a mistake, and codes starting with 5 mean the server failed.
+
+JSON: JSON is a text format for data built from key-value pairs and lists, such as {"id": 5, "name": "Anu"}. Frontends and backends use it because almost every programming language can read and write it.
+
+API keys: Many third-party APIs need an API key that identifies who is calling. Keep keys on the backend in environment variables. Never put them in frontend code or in a public GitHub repository, because anyone who finds a key can use it and run up charges. If a key leaks, revoke it and create a new one.
+
+Third-party APIs: Instead of building everything yourself, a backend can call another company's API, for example for payments, maps, weather, or AI models. In that case your backend is a client of their API and, at the same time, a server for your own frontend. Third-party APIs often have rate limits and pricing per request.
+
+CORS: Browsers stop a web page from calling an API on a different domain unless the server allows it. This rule is called CORS (Cross-Origin Resource Sharing). A CORS error in the browser console usually means the backend has not listed the frontend's domain as allowed.

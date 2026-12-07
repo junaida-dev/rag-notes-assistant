@@ -1,0 +1,21 @@
+Visualization and Communicating Results
+
+Why visualize: Charts show patterns, trends, and outliers that are hard to see in a table of numbers. A good chart answers one question clearly. Visualization is used both for exploring data and for presenting the findings to others.
+
+Choosing a chart: A bar chart compares values across categories. A line chart shows how a value changes over time. A histogram shows the distribution of one numerical variable. A scatter plot shows the relationship between two numerical variables. A box plot shows the median, spread, and outliers, and is useful for comparing distributions across groups.
+
+Pie charts: Pie charts show parts of a whole, but they are hard to read when there are many slices or similar values. A sorted bar chart is usually clearer. If a pie chart is used, keep it to a few categories that add up to a meaningful total.
+
+Honest charts: Bar charts should start their axis at zero, because the bar length represents the value, and a cut axis exaggerates differences. Label the axes with units, give the chart a clear title, and avoid unnecessary decoration. Use the same scale when comparing charts side by side.
+
+Color and clutter: Use color to highlight what matters, not to decorate. Too many colors make a chart hard to read, and some color combinations are hard for color-blind readers to tell apart. Remove gridlines, borders, and labels that do not help the reader understand the message.
+
+Exploratory data analysis: Exploratory data analysis, or EDA, is the early stage where you look at the data to understand it before drawing conclusions. It includes checking the shape and types, looking at distributions, finding missing values and outliers, and checking relationships between variables with scatter plots and correlations.
+
+Python charting: In Python, matplotlib is the basic plotting library, and seaborn builds on it to make statistical charts with less code. pandas can also plot directly from a DataFrame. A plot is usually created, labeled with a title and axis names, and then displayed or saved as an image.
+
+Dashboards: A dashboard collects the key metrics and charts for a topic in one place, usually updated from live data. A good dashboard has a clear purpose, shows the most important KPIs first, and does not overload the viewer. Tools such as Power BI and Tableau are widely used to build them.
+
+Telling the story: Findings are useful only if the audience understands them. Start with the main conclusion, support it with a few clear charts, explain what the numbers mean for the decision, and state any limits, such as missing data or a small sample. Avoid technical jargon when the audience is not technical.
+
+Limits and honesty: State the assumptions made and the limits of the data. Do not present correlation as causation, and do not hide results that contradict the story. If the answer is uncertain, say so and describe how sure you are. Trust in an analyst depends on being clear about what the data can and cannot show.

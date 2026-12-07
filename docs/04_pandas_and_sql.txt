@@ -1,0 +1,23 @@
+Pandas and SQL Basics
+
+pandas basics: pandas is a Python library for working with tabular data. Its main structures are the DataFrame, a table with rows and columns, and the Series, a single column. A DataFrame is usually created by reading a file, for example with pd.read_csv("data.csv").
+
+First look at a DataFrame: After loading data, check it with df.head() for the first rows, df.shape for the number of rows and columns, df.info() for column types and missing counts, and df.describe() for summary statistics of numerical columns. These steps reveal most basic problems early.
+
+Selecting and filtering: A column is selected with df["price"], and several columns with df[["price", "city"]]. Rows are filtered with a condition, such as df[df["price"] > 100]. Conditions are combined with & for and, and | for or, with each condition in parentheses.
+
+Cleaning in pandas: df.isna().sum() counts missing values per column. df.dropna() removes rows with missing values, and df.fillna(value) replaces them. df.drop_duplicates() removes duplicate rows, df["col"].astype(float) changes a type, and pd.to_datetime(df["date"]) converts text to dates.
+
+Grouping and aggregating: groupby splits the data into groups and computes a summary for each. For example, df.groupby("city")["sales"].sum() gives total sales per city. Several aggregations can be computed at once with .agg(), such as sum, mean, and count. The value_counts() method counts how often each value appears in a column.
+
+Merging tables: pd.merge(df1, df2, on="customer_id", how="left") joins two DataFrames on a shared column. An inner join keeps only matching rows, and a left join keeps every row from the left table and fills missing matches with empty values. Check the row count after a merge, because a join on a non-unique key can multiply rows.
+
+SQL SELECT basics: SQL is the language for querying relational databases. A basic query is SELECT column1, column2 FROM table_name WHERE condition ORDER BY column1. SELECT chooses the columns, FROM names the table, WHERE filters rows, and ORDER BY sorts the result.
+
+SQL aggregation: Aggregate functions summarize many rows into one value. The common ones are COUNT, SUM, AVG, MIN, and MAX. GROUP BY computes them per group, for example SELECT city, SUM(sales) FROM orders GROUP BY city.
+
+WHERE versus HAVING: WHERE filters individual rows before grouping happens. HAVING filters groups after aggregation, so it can use aggregate results. For example, HAVING SUM(sales) > 1000 keeps only the groups whose total is above 1000.
+
+SQL joins: A JOIN combines rows from two tables using a related column. INNER JOIN returns only rows with a match in both tables. LEFT JOIN returns every row from the left table, with empty values where the right table has no match. Joins usually link a foreign key in one table to the primary key in another.
+
+SQL order of execution: A query is written starting with SELECT, but the database processes it in a different order: FROM and JOIN first, then WHERE, then GROUP BY, then HAVING, then SELECT, then ORDER BY. This is why, in standard SQL, a column alias defined in SELECT cannot be used in WHERE, although some databases allow it.

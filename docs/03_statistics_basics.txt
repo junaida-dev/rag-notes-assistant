@@ -1,0 +1,23 @@
+Statistics Basics for Data Analysis
+
+Mean, median, and mode: The mean is the sum of the values divided by their count. The median is the middle value when the data is sorted. The mode is the most frequent value. When data is skewed or has outliers, the median describes a typical value better than the mean.
+
+Spread: Measures of spread describe how far values vary. The range is the maximum minus the minimum. The variance and the standard deviation measure the typical distance from the mean, and the standard deviation is in the same units as the data. A small standard deviation means values are close to the mean, and a large one means they are spread out.
+
+Percentiles and quartiles: A percentile tells the value below which a given percentage of the data falls. The quartiles divide sorted data into four parts: Q1 is the 25th percentile, Q2 is the median, and Q3 is the 75th percentile. The interquartile range, or IQR, is Q3 minus Q1 and is not affected by extreme values.
+
+Distributions and skew: A distribution shows how often each value occurs. A normal distribution is symmetric and bell-shaped. A right-skewed distribution has a long tail of large values, as incomes often do, and a left-skewed one has a long tail of small values. A histogram shows the shape of a distribution.
+
+Population and sample: A population is the whole group you want to learn about, and a sample is the part of it you actually measure. Conclusions drawn from a sample only hold for the population if the sample is representative. A larger random sample usually gives more reliable results than a small one.
+
+Sampling bias: Sampling bias happens when the sample is not representative of the population. For example, a survey sent only to people who already use a product will overstate satisfaction. Survivorship bias is a related problem, where only the cases that survived are studied and the failures are missing from the data.
+
+Correlation: Correlation measures how strongly two numerical variables move together. The Pearson correlation coefficient ranges from -1 to 1. A value near 1 means they rise together, near -1 means one rises as the other falls, and near 0 means no linear relationship. Correlation only measures linear patterns, so always look at a scatter plot as well.
+
+Correlation is not causation: Two variables can move together without one causing the other. A third variable, called a confounder, may influence both. Ice cream sales and drowning incidents both rise in summer because of hot weather, not because one causes the other. Showing causation usually requires a controlled experiment or careful causal methods.
+
+Hypothesis testing: A hypothesis test checks whether an observed difference could easily be due to chance. The null hypothesis states that there is no real effect or difference. The p-value is the probability of seeing a result at least this extreme if the null hypothesis were true. A small p-value, often below 0.05, is taken as evidence against the null hypothesis.
+
+Interpreting p-values: A p-value is not the probability that the null hypothesis is true, and it does not measure the size or importance of an effect. With a very large sample, tiny and unimportant differences can be statistically significant. Always report the size of the effect and consider whether it matters in practice, not only whether it is significant.
+
+A/B testing: An A/B test compares two versions, such as two web page designs, by randomly assigning users to each and comparing a metric such as conversion rate. Random assignment makes the groups comparable, so a difference can be linked to the change. Decide the metric and sample size before starting, and avoid stopping the test early just because the results look good.

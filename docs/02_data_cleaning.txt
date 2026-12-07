@@ -1,0 +1,19 @@
+Data Cleaning
+
+Why cleaning matters: Real data is usually messy, and conclusions drawn from messy data can be wrong. Analysts often spend a large share of their time cleaning data. The saying "garbage in, garbage out" means that poor input data produces poor results, however good the analysis is.
+
+Missing values: Values can be missing because they were never recorded, were lost, or do not apply. Common options are to drop rows with missing values, to fill them with a value such as the mean, median, or most frequent category, or to leave them and add a flag column. Dropping many rows can bias the result, so first check how much data is missing and whether the missing values follow a pattern.
+
+Choosing mean or median to fill: The median is usually a safer filler for skewed numerical columns, such as income, because the mean is pulled by extreme values. For categorical columns, the most frequent value (the mode) or a label such as Unknown is often used. Whatever the choice, it should be documented, since it affects the results.
+
+Duplicates: Duplicate rows can come from data entry errors or from joining tables incorrectly, and they inflate counts and totals. They should be found and removed, after checking that the rows are true duplicates and not two real records that happen to look similar. Using a unique ID column helps.
+
+Wrong data types: A column may be stored as the wrong type, such as dates stored as text or numbers stored as strings because of a currency symbol. Wrong types stop calculations and sorting from working correctly. Convert them to the right type, for example converting text to dates before doing time-based analysis.
+
+Inconsistent categories: The same category can be written in different ways, such as "Kochi", "kochi", "Cochin", and " Kochi ". These are counted as separate groups unless they are standardized. Fix them by trimming spaces, using one letter case, and mapping variants to one label.
+
+Outliers: An outlier is a value far away from the rest of the data. It may be a data entry error, such as an age of 250, or a real but unusual value, such as a very large order. Check the cause before removing it. Removing real outliers can hide important information, and keeping errors can distort averages.
+
+Finding outliers: A common rule marks values below Q1 minus 1.5 times the IQR, or above Q3 plus 1.5 times the IQR, as potential outliers, where Q1 and Q3 are the first and third quartiles and IQR is Q3 minus Q1. Box plots draw this rule visually. Another method uses z-scores, which count how many standard deviations a value is from the mean.
+
+Validation and documentation: After cleaning, check that values fall in sensible ranges, that required columns have no missing values, and that totals still match the source. Keep the original raw data unchanged, do the cleaning in a script or notebook, and write down each step, so that the work can be repeated and checked by someone else.

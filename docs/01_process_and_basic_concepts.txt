@@ -1,0 +1,19 @@
+Data Analysis: Process and Basic Concepts
+
+What data analysis is: Data analysis is the process of inspecting, cleaning, transforming, and summarizing data to answer questions and support decisions. The goal is usually to find patterns, explain what happened, and help someone decide what to do next.
+
+Types of analysis: Descriptive analysis summarizes what happened, such as total sales last month. Diagnostic analysis looks for why it happened, such as which region caused a drop in sales. Predictive analysis estimates what is likely to happen, such as forecasting next month's sales. Prescriptive analysis recommends an action based on the results.
+
+Typical workflow: A common workflow has these steps: define the question, collect the data, clean the data, explore it, analyze it, visualize the results, and communicate the findings. In practice analysts move back and forth between steps, for example going back to cleaning after exploration reveals a problem.
+
+Defining the question: A good analysis starts with a clear question and a decision it will inform. "Why did monthly revenue fall in March?" is a clearer starting point than "analyze the sales data". A vague question leads to a pile of charts and no conclusion.
+
+Data types: Numerical data is measured as numbers. Discrete numbers are counts, such as the number of orders, and continuous numbers can take any value in a range, such as height or price. Categorical data puts items into groups. Nominal categories have no order, such as city, and ordinal categories have an order, such as small, medium, and large. Date and time values are a separate type that needs special handling.
+
+Structured and unstructured data: Structured data fits into rows and columns, such as a spreadsheet or a database table. Unstructured data has no fixed format, such as free text, images, and audio. Most beginner analysis uses structured data.
+
+Rows, columns, and keys: In a table, each row is one record, such as one order, and each column is one attribute, such as the order date. A primary key is a column that uniquely identifies each row. A foreign key is a column that refers to the primary key of another table, which is how tables are linked.
+
+Metrics and KPIs: A metric is a number that measures something, such as revenue or conversion rate. A KPI (key performance indicator) is a metric chosen because it tracks progress toward a goal. A useful metric has a clear definition, because two people can compute "active users" differently and get different answers.
+
+Common tools: Analysts commonly use spreadsheets such as Excel for small tasks, SQL for getting data out of databases, Python with libraries such as pandas for cleaning and analysis, and charting libraries such as matplotlib. Business intelligence tools such as Power BI and Tableau are used to build dashboards.

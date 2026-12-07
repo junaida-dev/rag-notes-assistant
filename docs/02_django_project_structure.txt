@@ -1,0 +1,19 @@
+Django Project Structure
+
+Project and app: A Django project is the whole website or API, and it contains one or more apps. Each app handles one feature, such as users or orders. The command django-admin startproject creates the project, and python manage.py startapp creates an app.
+
+manage.py: manage.py is the command-line tool for a Django project. It is used to run the development server with runserver, create database tables with migrate, create an admin user with createsuperuser, and run tests with test. It is rarely edited.
+
+settings.py: settings.py holds the project's configuration. INSTALLED_APPS lists the apps and libraries in use, including rest_framework and your own apps. DATABASES sets the database, MIDDLEWARE lists code that runs on every request, and SECRET_KEY, DEBUG, and ALLOWED_HOSTS control security and environment behavior.
+
+urls.py: A urls.py file maps URL paths to views. The project-level urls.py usually forwards a prefix such as api/ to an app's own urls.py using include(). The app-level urls.py then matches the rest of the path, for example predict/, to a specific view. Together they form the full address, such as /api/predict/.
+
+views.py: views.py contains the logic that runs when a request reaches a URL. A view receives the request, does the work, such as reading the database or running a model, and returns a response. urls.py decides where a request goes, and views.py decides what happens.
+
+models.py: models.py defines database tables as Python classes. Each class attribute is a column. Django's ORM lets you read and write data with Python instead of SQL.
+
+Migrations: After you change models.py, run python manage.py makemigrations to create migration files that describe the change, then python manage.py migrate to apply them to the database. The migrations folder stores these files.
+
+Other files: admin.py registers models with Django's built-in admin site. apps.py holds app configuration. tests.py is for automated tests. wsgi.py and asgi.py are entry points that production servers use to run the project. The __init__.py file marks a folder as a Python package.
+
+Request flow: A request reaches the project urls.py, which forwards it to the app urls.py, which picks a view in views.py. The view may use models.py to read the database, then returns a response that the framework sends back to the client.

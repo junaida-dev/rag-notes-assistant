@@ -1,0 +1,23 @@
+LLMs, RAG, and Agents
+
+What an LLM is: A large language model (LLM) is a model trained on large amounts of text to predict what comes next. This single skill lets it answer questions, summarize, translate, and write code. Claude, GPT, and Gemini are families of LLMs.
+
+Tokens and context window: LLMs read and write in tokens, which are pieces of words. The context window is the maximum amount of text a model can consider in one call. APIs usually charge by the number of tokens sent and received.
+
+Stateless models: An LLM remembers nothing between calls. A chat only seems to have memory because the application sends the earlier messages again with every request. Keeping those messages is the application's job.
+
+Hallucination: An LLM can state false things confidently, because it generates likely-sounding text and does not look facts up. Giving it trusted source text in the prompt, as RAG does, reduces this but does not remove it.
+
+Embeddings: An embedding is a list of numbers that represents the meaning of a piece of text. Texts with similar meaning have embeddings that are close together. A separate embedding model produces them, and they are stored in a vector database such as Chroma or FAISS.
+
+RAG: Retrieval-Augmented Generation answers questions from your own documents without retraining a model. Documents are split into chunks, embedded, and stored once. For each question, the system embeds the question, retrieves the closest chunks, puts them into the prompt as context, and asks the LLM to answer from that context.
+
+Chunking: Chunk size affects search quality. Chunks that are too large make matches vague, and chunks that are too small lose their surrounding context. Splitting at paragraph boundaries is a common starting point.
+
+Why RAG can fail: If retrieval returns the wrong chunks, the LLM will answer confidently from the wrong text. Good RAG apps limit answers to the retrieved context, show their sources, and say they do not know when nothing relevant is found.
+
+Agents: An agent is an LLM with tools and a loop. The LLM decides whether to call a tool or give a final answer. When it calls a tool, the program runs the real function and sends the result back to the LLM. This repeats until the LLM answers, and a maximum step limit stops it from looping forever.
+
+Tool calls: A tool is an ordinary function that the program offers to the LLM, described by a name, a description, and its inputs. The LLM never runs the function itself. It only asks for it by name with arguments, and the program runs it. Clear tool descriptions help the LLM choose well.
+
+Scratchpad and chat history: During one question, an agent keeps a scratchpad of the tool calls and results so far, so the LLM can see what it already did. The scratchpad is discarded after the final answer. Chat history is different: it holds earlier questions and answers and exists across turns only if the program keeps it.

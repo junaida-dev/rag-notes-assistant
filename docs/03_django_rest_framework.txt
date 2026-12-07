@@ -1,0 +1,17 @@
+Django REST Framework (DRF)
+
+What DRF is: Django REST Framework is a library built on Django for creating APIs. It provides request parsing, serializers, response handling, authentication, and tools for building views. To use it, install djangorestframework and add rest_framework to INSTALLED_APPS.
+
+Serializers: A serializer converts between Python objects and plain data, and it validates incoming data. Used for input, it checks that required fields are present and have the right type. Used for output, it turns a model instance into a dictionary of fields. The serializers.py file is added by the developer; Django does not generate it.
+
+ModelSerializer: A ModelSerializer builds its fields automatically from a model. A nested Meta class names the model and lists the fields to include, so you do not write each field by hand.
+
+api_view and Response: The @api_view decorator turns a normal function into an API view and lists which HTTP methods it accepts, such as GET or POST. The function returns a Response object, and DRF converts the data inside it to JSON. A request that uses a method that was not listed gets a 405 response.
+
+Validating input: Inside a view, create a serializer with data=request.data, then call is_valid(raise_exception=True). If the data is invalid, DRF automatically returns a 400 response describing the errors. If it is valid, the cleaned data is available in serializer.validated_data.
+
+File uploads: To accept an image, the client sends a multipart form request, and the file appears in request.data. An ImageField or FileField in a serializer validates it, and ImageField needs the Pillow library. Uploaded files are stored in the folder named by MEDIA_ROOT, and MEDIA_URL is the URL prefix used to access them.
+
+Loading ML models: A machine learning model should be loaded once when the server starts, for example at the top of a module, and not inside the view function. Loading it on every request makes each request very slow.
+
+Authentication and limits: DRF supports several authentication methods, such as token and session authentication, and can restrict who may call a view with permission classes. Throttling can limit how many requests a client makes. These are configured in settings or on the view.

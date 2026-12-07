@@ -1,0 +1,19 @@
+Deployment Basics
+
+What deployment is: Deployment means running your application on an always-on computer with a public address, instead of only on your laptop. On your laptop, a Django app at localhost can be reached only by you and only while the server is running. After deployment, anyone can reach it through a public URL.
+
+Development and production: Development is your local setup, with DEBUG set to True, the runserver command, and detailed error pages. Production is the live version, with DEBUG set to False, a production server such as Gunicorn, hidden secrets, and restricted hosts. Leaving DEBUG on in production is dangerous because error pages can reveal code and settings.
+
+Gunicorn: The runserver command is meant for development only. In production, a WSGI server such as Gunicorn runs the Django app, using the project's wsgi.py file. A typical start command is gunicorn projectname.wsgi.
+
+Environment variables: Secrets and environment-specific settings, such as SECRET_KEY, DEBUG, and API keys, should be read from environment variables, for example with os.getenv(). Locally they can be kept in a .env file that is listed in .gitignore. On a hosting platform they are entered in its dashboard.
+
+requirements.txt: This file lists the packages a project needs. It is created with pip freeze > requirements.txt and installed with pip install -r requirements.txt. The hosting platform uses it as its build step to install your packages. Test it by installing into a fresh virtual environment.
+
+ALLOWED_HOSTS: ALLOWED_HOSTS lists the domain names Django will serve. When DEBUG is False, requests for any other host are rejected, so the deployed domain must be added.
+
+Static and media files: In production, Django does not serve static files such as CSS by itself. The collectstatic command gathers them into STATIC_ROOT, and a package such as WhiteNoise can serve them. On many free hosting plans the disk is temporary, so uploaded files saved to the media folder can disappear when the app restarts.
+
+GitHub and .gitignore: Before pushing to GitHub, add a .gitignore that excludes the virtual environment, .env, and __pycache__. Do this before the first commit. If a secret is committed by mistake, deleting the file in a later commit is not enough, because it remains in the history, so revoke the secret and create a new one.
+
+Hosting platforms: Platforms such as Render and Railway can deploy a Django project directly from a GitHub repository. You give them a build command, a start command, and your environment variables. Free plans have limited memory, so large machine learning libraries may not fit.
